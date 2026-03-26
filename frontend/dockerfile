@@ -1,0 +1,9 @@
+# Use Caddy server
+FROM caddy:alpine
+
+# Copy all files from the current folder (.) 
+# to the Caddy server's directory (/usr/share/caddy)
+COPY . /usr/share/caddy
+
+# Expose port 80 (default for Caddy)
+EXPOSE 80

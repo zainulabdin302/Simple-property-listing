@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  # --- Backend Service ---
+  backend:
+    build: ./backend
+    container_name: backend-container
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./backend/.env
+    restart: always
+
+  # --- Frontend Service ---
+  frontend:
+    build: ./frontend
+    container_name: frontend-container
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: always
